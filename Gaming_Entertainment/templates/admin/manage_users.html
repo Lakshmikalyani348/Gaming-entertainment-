@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Manage users{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <h1>Customers</h1>
+    <a href="{{ url_for('admin.dashboard') }}">Back to dashboard</a>
+</section>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+                <tr>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.phone or "-" }}</td>
+                    <td>{{ "admin" if user.is_admin else "customer" }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('admin.toggle_admin', user_id=user.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-ghost" type="submit">Toggle admin</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h1>Login</h1>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Email<input type="email" name="email" required></label>
+        <label>Password<input type="password" name="password" required></label>
+        <button class="btn btn-primary" type="submit">Enter arena</button>
+    </form>
+    <p>New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+    <p class="hint">Admin demo: admin@playarena.com / Admin@123</p>
+</section>
+{% endblock %}

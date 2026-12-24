@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Next-gen arena · Hyderabad</p>
+        <h1>Play. Compete. Celebrate.</h1>
+        <p class="lead">Book PC, console, VR, and party packages in minutes. Live status tracking and sandbox-ready payments.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ url_for('packages.list_packages') }}">Browse Packages</a>
+            <a class="btn btn-ghost" href="{{ url_for('main.about') }}">How it works</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <p>Tonight's grid</p>
+        <ul>
+            <li>Esports PCs · 240Hz</li>
+            <li>VR Immersion Lab</li>
+            <li>Private party hall</li>
+            <li>Weekly tournament cups</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Categories</h2>
+    <div class="category-grid">
+        {% for category in categories %}
+            <a class="category-card" href="{{ url_for('packages.list_packages', category=category) }}">{{ category }}</a>
+        {% else %}
+            <p>Packages are loading after first startup.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2>Featured packages</h2>
+        <a href="{{ url_for('packages.list_packages') }}">View all</a>
+    </div>
+    <div class="card-grid">
+        {% for package in featured %}
+            <article class="package-card">
+                <img src="{{ package.image_url }}" alt="{{ package.title }}">
+                <div class="card-body">
+                    <span class="tag">{{ package.category }}</span>
+                    <h3>{{ package.title }}</h3>
+                    <p>{{ package.description[:110] }}...</p>
+                    <div class="card-meta">
+                        <strong>₹{{ '%.0f'|format(package.price) }}</strong>
+                        <span>{{ package.duration_hours }}h · {{ package.max_players }} players</span>
+                    </div>
+                    <a class="btn btn-primary" href="{{ url_for('packages.detail', slug=package.slug) }}">View details</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

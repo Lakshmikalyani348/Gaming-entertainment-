@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <h1>Admin dashboard</h1>
+    <p>Monitor bookings, packages, customers, and payments.</p>
+</section>
+<div class="stats">
+    <article><p>Users</p><strong>{{ stats.users }}</strong></article>
+    <article><p>Packages</p><strong>{{ stats.packages }}</strong></article>
+    <article><p>Bookings</p><strong>{{ stats.bookings }}</strong></article>
+    <article><p>Revenue</p><strong>₹{{ '%.0f'|format(stats.revenue) }}</strong></article>
+    <article><p>Pending pay</p><strong>{{ stats.pending_payments }}</strong></article>
+</div>
+<nav class="admin-links">
+    <a class="btn btn-primary" href="{{ url_for('admin.manage_packages') }}">Packages</a>
+    <a class="btn btn-primary" href="{{ url_for('admin.manage_bookings') }}">Bookings</a>
+    <a class="btn btn-primary" href="{{ url_for('admin.manage_users') }}">Customers</a>
+</nav>
+<div class="table-wrap">
+    <h2>Recent bookings</h2>
+    <table>
+        <thead>
+            <tr><th>#</th><th>Customer</th><th>Package</th><th>Status</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+            {% for booking in recent %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.user.name }}</td>
+                    <td>{{ booking.package.title }}</td>
+                    <td>{{ booking.status }}</td>
+                    <td>₹{{ '%.0f'|format(booking.total_amount) }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5">No bookings yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

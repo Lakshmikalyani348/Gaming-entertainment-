@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Packages{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <h1>Gaming packages</h1>
+    <form class="filter-bar" method="get">
+        <input type="search" name="q" value="{{ search }}" placeholder="Search titles">
+        <select name="category">
+            <option value="">All categories</option>
+            {% for category in categories %}
+                <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn btn-primary" type="submit">Filter</button>
+    </form>
+</section>
+<div class="card-grid">
+    {% for package in packages %}
+        <article class="package-card">
+            <img src="{{ package.image_url }}" alt="{{ package.title }}">
+            <div class="card-body">
+                <span class="tag">{{ package.category }}</span>
+                <h3>{{ package.title }}</h3>
+                <p>{{ package.description[:130] }}...</p>
+                <div class="card-meta">
+                    <strong>₹{{ '%.0f'|format(package.price) }}</strong>
+                    <span>{{ package.duration_hours }}h</span>
+                </div>
+                <a class="btn btn-primary" href="{{ url_for('packages.detail', slug=package.slug) }}">Details</a>
+            </div>
+        </article>
+    {% else %}
+        <p>No packages match this filter.</p>
+    {% endfor %}
+</div>
+{% endblock %}

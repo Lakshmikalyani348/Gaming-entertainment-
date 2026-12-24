@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h1>Create account</h1>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Phone<input type="tel" name="phone"></label>
+        <label>Password<input type="password" name="password" minlength="8" required></label>
+        <label>Confirm password<input type="password" name="confirm" minlength="8" required></label>
+        <button class="btn btn-primary" type="submit">Join PlayArena</button>
+    </form>
+    <p>Already registered? <a href="{{ url_for('auth.login') }}">Login</a></p>
+</section>
+{% endblock %}

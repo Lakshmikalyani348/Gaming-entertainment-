@@ -1,0 +1,24 @@
+@media (max-width: 900px) {
+    .hero, .detail, .split {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-toggle { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        right: 5%;
+        left: 5%;
+        flex-direction: column;
+        padding: 16px;
+        background: #12121c;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+    }
+
+    .nav-links.open { display: flex; }
+
+    .footer { flex-direction: column; }
+}

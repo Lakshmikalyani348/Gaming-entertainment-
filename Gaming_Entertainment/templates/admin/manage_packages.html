@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Manage packages{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <h1>{{ "Edit package" if editing else "Add package" }}</h1>
+    <a href="{{ url_for('admin.dashboard') }}">Back to dashboard</a>
+</section>
+<section class="auth-card wide">
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if editing %}
+            <input type="hidden" name="package_id" value="{{ editing.id }}">
+        {% endif %}
+        <label>Title<input name="title" value="{{ editing.title if editing else '' }}" required></label>
+        <label>Category<input name="category" value="{{ editing.category if editing else '' }}" required></label>
+        <label>Price<input type="number" step="1" name="price" value="{{ editing.price if editing else '' }}" required></label>
+        <label>Duration (hours)<input type="number" name="duration_hours" value="{{ editing.duration_hours if editing else 2 }}"></label>
+        <label>Max players<input type="number" name="max_players" value="{{ editing.max_players if editing else 4 }}"></label>
+        <label>Image URL<input name="image_url" value="{{ editing.image_url if editing else '' }}"></label>
+        <label>Description<textarea name="description" rows="4" required>{{ editing.description if editing else '' }}</textarea></label>
+        <label class="check"><input type="checkbox" name="featured" {% if editing and editing.featured %}checked{% endif %}> Featured</label>
+        <label class="check"><input type="checkbox" name="is_active" {% if not editing or editing.is_active %}checked{% endif %}> Active</label>
+        <button class="btn btn-primary" type="submit">Save package</button>
+    </form>
+</section>
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>Title</th><th>Category</th><th>Price</th><th></th></tr></thead>
+        <tbody>
+            {% for package in packages %}
+                <tr>
+                    <td>{{ package.title }}</td>
+                    <td>{{ package.category }}</td>
+                    <td>₹{{ '%.0f'|format(package.price) }}</td>
+                    <td>
+                        <a class="btn btn-ghost" href="{{ url_for('admin.manage_packages', edit=package.id) }}">Edit</a>
+                        <form method="post" action="{{ url_for('admin.delete_package', package_id=package.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-ghost" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

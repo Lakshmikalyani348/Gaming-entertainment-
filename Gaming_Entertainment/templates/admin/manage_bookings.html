@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Manage bookings{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <h1>Bookings</h1>
+    <a href="{{ url_for('admin.dashboard') }}">Back to dashboard</a>
+</section>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th><th>Customer</th><th>Package</th><th>When</th><th>Pay</th><th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.user.name }}</td>
+                    <td>{{ booking.package.title }}</td>
+                    <td>{{ booking.booking_date }} {{ booking.time_slot }}</td>
+                    <td>{{ booking.payment.status if booking.payment else "n/a" }}</td>
+                    <td>
+                        <form method="post" class="inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                            <select name="status">
+                                {% for status in ["pending", "confirmed", "completed", "cancelled"] %}
+                                    <option value="{{ status }}" {% if booking.status == status %}selected{% endif %}>{{ status }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn btn-primary" type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">No bookings.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Pay for booking{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h1>Sandbox payment</h1>
+    <p>{{ booking.package.title }} · {{ booking.booking_date }} {{ booking.time_slot }}</p>
+    <p class="total">Amount: ₹{{ '%.0f'|format(booking.total_amount) }}</p>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Cardholder name<input type="text" name="card_name" required></label>
+        <label>Card number<input type="text" name="card_number" placeholder="4242 4242 4242 4242" maxlength="19" required></label>
+        <label>Expiry (MM/YY)<input type="text" name="expiry" placeholder="12/28" required></label>
+        <label>CVV<input type="password" name="cvv" maxlength="4" required></label>
+        <button class="btn btn-primary" type="submit">Pay now</button>
+    </form>
+    <p class="hint">Use any 16-digit card except one starting with 0000. This is a training sandbox, not a live gateway.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Book {{ package.title }}{% endblock %}
+{% block content %}
+<section class="auth-card wide">
+    <h1>Book {{ package.title }}</h1>
+    <p class="lead">₹{{ '%.0f'|format(package.price) }} · {{ package.duration_hours }}h · up to {{ package.max_players }} players</p>
+    <form method="post" id="booking-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Date<input type="date" name="booking_date" min="{{ today.isoformat() }}" required></label>
+        <label>Time slot
+            <select name="time_slot" required>
+                {% for slot in time_slots %}
+                    <option value="{{ slot }}">{{ slot }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Players
+            <input type="number" name="players" min="1" max="{{ package.max_players }}" value="1" required>
+        </label>
+        <label>Notes<textarea name="notes" rows="3" placeholder="Game preference, birthday banner, etc."></textarea></label>
+        <p class="total">Session total: ₹{{ '%.0f'|format(package.price) }}</p>
+        <button class="btn btn-primary" type="submit">Continue to payment</button>
+    </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+{% endblock %}
